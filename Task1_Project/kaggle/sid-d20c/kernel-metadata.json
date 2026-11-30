@@ -1,0 +1,20 @@
+{
+  "id": "weininghong/sid-d20c",
+  "title": "sid-d20c",
+  "code_file": "sid-d20c.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "weininghong/aicup-go-code-seqp",
+    "u11316015/moves-and-seeds"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "machine_shape": "NvidiaTeslaT4"
+}
