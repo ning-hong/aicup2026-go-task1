@@ -90,14 +90,17 @@ KataGo 只在 Kaggle 上使用：需要 KataGo 原始碼的 `python/` 資料夾�
 
 1. 依「資料準備」執行 `build_index.py` 與 `make_val_exam.py --seed 0/1/2`
 2. `python3 src/run_baseline.py`：最後一行應為 `BEST (... 0.9622 ...)`，並寫出 `results/best_config.json`
-3. 訓練 CNN（`train.py`；run2 為 `--weight-decay 0.05`），再產生官方分數表：
+3. 訓練三顆 CNN（`train.py`；run2 為 `--weight-decay 0.05`，run3 為 `--weight-decay 0.05 --loss cosface`），再產生官方分數表：
    ```bash
    python3 src/CNN_workspace/cnn_predict.py --run run1 --official
    python3 src/CNN_workspace/cnn_predict.py --run run2 --official
+   python3 src/CNN_workspace/cnn_predict.py --run run3 --official
    ```
-4. `python3 src/CNN_workspace/ensemble.py --runs run1 run2 --w 0.8 --official`：合併並一對一配對，寫出上傳檔，取其中原測試集的 800 列
-   - w 在 0.7～0.9 時，兩份假考卷（seed0、chrono_seed0）一對一配對皆為 1.0000
-   - 這 800 列的第 1 名，在之後所有上傳版本中完全相同
+4. 合併並一對一配對，寫出 `results/submission_M.csv`（方案 B 需要這個檔）：
+   ```bash
+   python3 src/CNN_workspace/ensemble.py --runs run1 run2 run3 --w 0.6 --official --out results/submission_M.csv
+   ```
+   - 其中原測試集的 800 列，和最終上傳檔完全相同
 
 ### 方案 B：復現最終上傳檔（Private 0.8578，Rank 29）
 
@@ -118,7 +121,8 @@ python3 src/CNN_workspace/make_sub_sid.py \
 
 4. 自我檢查：`group_sep` 三份假考卷應為 **0.7495／0.7356／0.7295（平均 0.7382）**
 
-> **Debug：** `make_sub_sid.py` 的原測試集 800 列照抄 `results/submission_M.csv`（內容等同方案 A 的結果）；
+> **Debug：** `make_sub_sid.py` 的原測試集 800 列照抄 `results/submission_M.csv`，請先跑完方案 A 產生這個檔；
+> 這樣產生的檔案只有原測試集的部分和當時的 M 版相同，所以 `stack_feats.py` 最後比對官方題目時會顯示 ✗，屬正常，不影響後續；
 > `stack_feats.py` 需要 7 顆模型的分數表、NB 分數與 `results/kg_rank/*.npz`、`results/cnn/run4/opp_*.npz`，缺檔時會報錯。
 > Kaggle 上的 `.pth`／`.npz` 下載後若變成 `.zip`，改回原副檔名即可，不要解壓。
 
